@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta de Mejora Web — Lowgim24 (Marchena)</title>
+<style>
+  :root {
+    --green: #18CE0F;
+    --green-dark: #1E7E16;
+    --ink: #111813;
+    --muted: #4A5B4E;
+    --bg: #F6F8F6;
+    --card: #FFFFFF;
+    --line: #DCE5DE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 28px 16px 48px;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 36px 40px;
+    box-shadow: 0 18px 40px -24px rgba(0,0,0,.18);
+  }
+  .toolbar {
+    max-width: 820px;
+    margin: 0 auto 14px;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px; border: 0; cursor: pointer;
+    font: 700 14px/1 inherit; text-decoration: none;
+  }
+  .btn-print { background: var(--green-dark); color: #fff; }
+  .btn-demo { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding-bottom: 18px; border-bottom: 3px solid var(--green); margin-bottom: 24px;
+  }
+  .top h1 { font-size: 26px; line-height: 1.15; }
+  .top p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .tag {
+    background: #EAF9E9; color: var(--green-dark); font-weight: 800; font-size: 12px;
+    padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  }
+
+  h2 { font-size: 18px; margin: 22px 0 10px; color: var(--green-dark); }
+  ul { padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--line); vertical-align: top; }
+  th { background: #F1F6F1; font-weight: 700; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+  .box {
+    border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #FAFDF9;
+  }
+  .box.rec { border-color: var(--green-dark); background: #F1FBF0; }
+  .box h3 { font-size: 16px; margin-bottom: 4px; }
+  .price { font-size: 22px; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; }
+  .box ul { font-size: 13.5px; }
+
+  .note {
+    margin-top: 20px; padding: 14px 16px; border-radius: 12px;
+    background: #F4F7F4; border-left: 4px solid var(--green-dark); font-size: 14px;
+  }
+  .demo-link {
+    margin-top: 16px; font-size: 14px; color: var(--muted);
+  }
+  .demo-link a { color: var(--green-dark); font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .page { padding: 22px 18px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .top { flex-direction: column; align-items: flex-start; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .page { box-shadow: none; border: 0; padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="btn btn-demo" href="index.html">Ver maqueta interactiva</a>
+  <button class="btn btn-print" type="button" onclick="window.print()">📄 Guardar como PDF / Imprimir</button>
+</div>
+
+<main class="page">
+  <div class="top">
+    <div>
+      <h1>Propuesta de Mejora Web — Lowgim24</h1>
+      <p>Análisis de lowgim24.com · Marchena (Sevilla)</p>
+    </div>
+    <span class="tag">PROPUESTA SIN COMPROMISO</span>
+  </div>
+
+  <h2>1. Lo que ya tenéis muy bien hecho</h2>
+  <ul>
+    <li><strong>Propuesta muy potente:</strong> gimnasio 24h / 365 días en Marchena, Glutezone exclusiva y sala de rayos UVA.</li>
+    <li><strong>Parte legal completa:</strong> aviso legal, privacidad, cookies y términos visibles.</li>
+    <li><strong>Contacto directo:</strong> WhatsApp, teléfono y Área de Cliente funcionando.</li>
+  </ul>
+
+  <h2>2. Cuatro mejoras clave para captar más socios</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">Área</th>
+        <th style="width:38%">Situación actual</th>
+        <th style="width:38%">Beneficio al mejorarlo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Google y WhatsApp (SEO)</strong></td>
+        <td>Falta titular principal (<code>H1</code>), descripción para Google y vista previa (Open Graph) al compartir el enlace.</td>
+        <td>Mejor posición al buscar <em>«gimnasio en Marchena»</em> y enlaces profesionales al compartir por WhatsApp o Instagram.</td>
+      </tr>
+      <tr>
+        <td><strong>Velocidad en móvil</strong></td>
+        <td>Carga 21 CSS, 28 JS y 15 fotos en JPG/PNG sin compresión moderna ni carga diferida.</td>
+        <td>Carga mucho más rápida con datos móviles (4G) y menos visitas que abandonan antes de ver tarifas.</td>
+      </tr>
+      <tr>
+        <td><strong>Claridad en tarifas</strong></td>
+        <td>6 tarjetas mezcladas sin orden ni plan destacado, más pequeñas erratas (<em>«Ver todas los bonos»</em>, <em>«7 dias»</em>).</td>
+        <td>Comparador limpio (<strong>Basic vs. 24h + Bonos</strong>) con la tarifa estrella destacada para decidir en 10 segundos.</td>
+      </tr>
+      <tr>
+        <td><strong>Dudas y confianza</strong></td>
+        <td>Faltan preguntas frecuentes sobre acceso 24h/permanencia y reseñas visibles de socios.</td>
+        <td>Menos dudas repetitivas por WhatsApp y más altas directas desde el móvil.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Opciones de trabajo propuestas</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3>Fase 1 · Puesta a punto y SEO</h3>
+      <div class="price">150 € <small style="font-size:13px;font-weight:600;color:var(--muted)">pago único</small></div>
+      <ul>
+        <li>Corrección de textos y erratas visibles.</li>
+        <li>Configuración SEO (<code>H1</code>, meta descripción y vista previa WhatsApp/redes).</li>
+        <li>Compresión de imágenes a WebP y carga rápida en móvil.</li>
+        <li>Refuerzo básico de seguridad en WordPress.</li>
+      </ul>
+    </div>
+    <div class="box rec">
+      <h3>Fase 1 + 2 · Renovación completa ★</h3>
+      <div class="price">350 € <small style="font-size:13px;font-weight:600;color:var(--muted)">pago único</small></div>
+      <ul>
+        <li>Todo lo incluido en la Fase 1.</li>
+        <li>Portada renovada como la maqueta visual interactiva.</li>
+        <li>Tarifas ordenadas por pestañas (1 mes / semanas / bonos).</li>
+        <li>Bloque de instalaciones, FAQ acceso 24h y mapa/reseñas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Sin tocar vuestros pagos ni socios:</strong> se realiza directamente sobre vuestro WordPress actual (previa copia de seguridad completa), manteniendo intactos WooCommerce, el Área de Cliente y el Blog.
+  </div>
+
+  <p class="demo-link">
+    Vista previa interactiva de la propuesta: <a href="https://propuesta-lowgim24-qsvf.vercel.app">https://propuesta-lowgim24-qsvf.vercel.app</a>
+  </p>
+</main>
+
+</body>
+</html>
