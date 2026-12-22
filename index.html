@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lowgim24 · Propuesta de Rediseño · Tu gimnasio 24h en Marchena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080B09;
+    --bg2: #0F1411;
+    --card: #141B16;
+    --line: rgba(255,255,255,.1);
+    --accent: #18CE0F;
+    --accent2: #37A819;
+    --accent-soft: #7BF474;
+    --text: #F4F7F4;
+    --muted: #9AA89D;
+    --r: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+  .demo-bar {
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    color: #061405;
+    text-align: center;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: .04em;
+    padding: 8px 16px;
+  }
+
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(8,11,9,.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+  .logo { font-weight: 900; font-size: 24px; letter-spacing: -.03em; display: flex; align-items: center; gap: 10px; }
+  .logo img { height: 40px; width: auto; display: block; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 24px; font-weight: 600; font-size: 15px; color: var(--muted); }
+  .nav-links a:hover { color: var(--accent-soft); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 24px; border-radius: 999px; border: 0; cursor: pointer;
+    font: 800 15px/1 'Outfit', sans-serif; transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #051304; box-shadow: 0 12px 30px -8px rgba(24,206,15,.5);
+  }
+  .btn-ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--line); }
+  .btn-sm { padding: 10px 18px; font-size: 14px; }
+
+  /* HERO */
+  .hero {
+    padding: 76px 0 64px;
+    background:
+      radial-gradient(700px 420px at 85% 0%, rgba(24,206,15,.18), transparent 65%),
+      radial-gradient(600px 380px at 10% 90%, rgba(55,168,25,.14), transparent 65%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(24,206,15,.12); border: 1px solid rgba(24,206,15,.38);
+    color: var(--accent-soft); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(38px, 5.6vw, 66px); line-height: 1.04; font-weight: 900; letter-spacing: -.03em; margin-bottom: 18px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 18px; color: var(--muted); max-width: 54ch; margin-bottom: 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 12px 22px; font-size: 14px; font-weight: 600; color: #D7E5D9; }
+  .trust span { display: inline-flex; align-items: center; gap: 7px; }
+  .trust i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; box-shadow: 0 0 8px var(--accent); }
+
+  .hero-card {
+    background: linear-gradient(160deg, #17211A, #0F1411);
+    border: 1px solid rgba(24,206,15,.22); border-radius: 24px; padding: 26px;
+    box-shadow: 0 30px 70px -25px rgba(0,0,0,.85);
+  }
+  .hero-card h3 { font-size: 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .hero-card h3 small { font-size: 12px; color: #051304; background: var(--accent); padding: 4px 10px; border-radius: 999px; font-weight: 800; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .stat { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+  .stat b { display: block; font-size: 26px; color: var(--accent); line-height: 1.1; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .mini-map { background: rgba(24,206,15,.08); border: 1px solid rgba(24,206,15,.26); border-radius: 16px; padding: 14px; font-size: 14px; }
+  .mini-map strong { display: block; margin-bottom: 4px; }
+  .mini-map span { color: var(--muted); font-size: 13px; }
+
+  /* SECTIONS */
+  section { padding: 72px 0; }
+  .alt { background: var(--bg2); border-block: 1px solid var(--line); }
+  .sec-head { text-align: center; max-width: 660px; margin: 0 auto 40px; }
+  .sec-tag { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+  h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -.025em; line-height: 1.1; margin-bottom: 12px; }
+  .sec-head p { color: var(--muted); font-size: 16.5px; }
+
+  /* PRICING TABS */
+  .tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .tab {
+    background: var(--card); color: var(--muted); border: 1px solid var(--line);
+    padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: #051304; border-color: var(--accent); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .plan {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; position: relative;
+  }
+  .plan.featured {
+    border-color: var(--accent);
+    background: linear-gradient(170deg, rgba(24,206,15,.13), var(--card) 55%);
+    box-shadow: 0 24px 60px -24px rgba(24,206,15,.35);
+  }
+  .ribbon {
+    position: absolute; top: -13px; left: 24px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+    color: #051304; font-weight: 800; font-size: 11.5px; letter-spacing: .06em;
+    text-transform: uppercase; padding: 6px 12px; border-radius: 999px;
+  }
+  .plan h3 { font-size: 22px; font-weight: 800; }
+  .price { font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+  .price small { font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .plan p { color: var(--muted); font-size: 14.5px; }
+  .plan ul { list-style: none; display: grid; gap: 9px; font-size: 14.5px; margin: 6px 0 12px; }
+  .plan li::before { content: "✓"; color: var(--accent); font-weight: 900; margin-right: 9px; }
+  .plan .btn { margin-top: auto; width: 100%; }
+
+  /* ZONES */
+  .zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .zone { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
+  .zone img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+  .zone-in { padding: 20px 22px 24px; }
+  .zone b { display: block; font-size: 19px; margin-bottom: 6px; }
+  .zone p { color: var(--muted); font-size: 14.5px; }
+  .zone .pill { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent-soft); background: rgba(24,206,15,.12); border: 1px solid rgba(24,206,15,.28); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+
+  /* FAQ */
+  .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  summary { padding: 18px 20px; font-weight: 700; font-size: 16.5px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: "+"; color: var(--accent); font-size: 22px; }
+  details[open] summary::after { content: "–"; }
+  details p { padding: 0 20px 18px; color: var(--muted); font-size: 15px; }
+
+  /* FOOTER & WA */
+  footer { padding: 40px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+  .wa {
+    position: fixed; right: 18px; bottom: 18px; z-index: 50;
+    background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
+    padding: 13px 18px; border-radius: 999px; font-weight: 800; font-size: 14.5px;
+    box-shadow: 0 12px 30px rgba(18,140,126,.5);
+  }
+  @media (max-width: 860px) {
+    .hero-grid, .plans, .zones { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">MAQUETA PROPUESTA DE MEJORA PARA LOWGIM24 (MARCHENA) · DEMO VISUAL</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><img src="https://lowgim24.com/wp-content/themes/lowgim-theme/assets/img/logo/logo-lowgim-white-2.png" alt="Lowgim24"></a>
+    <nav class="nav-links">
+      <a href="#tarifas">Tarifas y bonos</a>
+      <a href="#zonas">Instalaciones</a>
+      <a href="#faq">Dudas 24h</a>
+      <a href="#contacto">Ubicación</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#tarifas">Apúntate hoy</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge">📍 Marchena (Sevilla) · Abierto 24h / 365 días</div>
+      <h1>Tu gimnasio <em>24 horas</em> en Marchena, sin excusas.</h1>
+      <p class="lead">Entrena a tu ritmo cualquier día del año con zona de fuerza, cardio, clases dirigidas, sala de rayos UVA y nuestra <strong>Glutezone exclusiva con equipamiento Glutebuilder</strong>.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#tarifas">Ver tarifas desde 9€</a>
+        <a class="btn btn-ghost" href="https://wa.me/34722823089" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+      <div class="trust">
+        <span><i></i> Acceso 24/7 los 365 días</span>
+        <span><i></i> Pase de prueba 1 día · 9€</span>
+        <span><i></i> Atención L–V de 9:00 a 22:00</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Lowgim24 Marchena <small>ABIERTO 24H</small></h3>
+      <div class="stats">
+        <div class="stat"><b>24/7</b><span>Abierto 365 días al año</span></div>
+        <div class="stat"><b>9€</b><span>Pase invitado de 1 día</span></div>
+        <div class="stat"><b>38€</b><span>Tarifa Basic mensual</span></div>
+        <div class="stat"><b>48€</b><span>Tarifa 24h ilimitada</span></div>
+      </div>
+      <div class="mini-map">
+        <strong>📍 Tr.ª San Ignacio, 39 · 41620 Marchena</strong>
+        <span>Atención presencial y WhatsApp: L–V 09:00 a 22:00 · Tel. 722 823 089</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="tarifas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Tarifas claras, sin líos</div>
+      <h2>Elige el plan que encaja contigo</h2>
+      <p>Compara fácilmente entre horario Basic, acceso total 24h o bonos por días.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" onclick="showTab('mes', this)">1 Mes (Recomendado)</button>
+      <button class="tab" onclick="showTab('semanas', this)">1 y 2 Semanas</button>
+      <button class="tab" onclick="showTab('bonos', this)">Bonos y Pase 1 día</button>
+    </div>
+
+    <div class="plans" id="plansGrid"></div>
+  </div>
+</section>
+
+<section id="zonas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Nuestras instalaciones</div>
+      <h2>Todo lo que necesitas para entrenar al 100%</h2>
+      <p>Espacios equipados para principiantes y avanzados, en el mejor ambiente de Marchena.</p>
+    </div>
+    <div class="zones">
+      <div class="zone">
+        <img src="https://lowgim24.com/wp-content/uploads/2025/05/portada_zona_fuerza-768x768.png" alt="Zona de fuerza y Glutezone Lowgim24" loading="lazy">
+        <div class="zone-in">
+          <span class="pill">EXCLUSIVO · FUERZA</span>
+          <b>Glutezone y Sala de Pesas</b>
+          <p>Equipamiento oficial Glutebuilder para glúteos y piernas, peso libre y máquinas guiadas disponibles las 24h.</p>
+        </div>
+      </div>
+      <div class="zone">
+        <img src="https://lowgim24.com/wp-content/uploads/2025/05/portada_zona_cardio-768x768.png" alt="Zona de cardio Lowgim24" loading="lazy">
+        <div class="zone-in">
+          <span class="pill">CARDIO 24/7</span>
+          <b>Zona Cardiovascular</b>
+          <p>Cintas, elípticas y bicicletas listas a cualquier hora del día o de la noche, los 365 días del año.</p>
+        </div>
+      </div>
+      <div class="zone">
+        <img src="https://lowgim24.com/wp-content/uploads/2025/05/portada_zona_clases-768x768.png" alt="Zona de clases dirigidas Lowgim24" loading="lazy">
+        <div class="zone-in">
+          <span class="pill">CLASES &amp; RAYOS UVA</span>
+          <b>Clases dirigidas y Rayos UVA</b>
+          <p>Calistenia, entrenamiento de fuerza, spinning y sala de rayos UVA en el mismo centro de Marchena.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Preguntas frecuentes</div>
+      <h2>Resolvemos tus dudas antes de apuntarte</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>¿Cómo funciona el acceso 24 horas los 365 días?</summary>
+        <p>Con la Tarifa Gim24h o el Bono 24h puedes acceder a las instalaciones a cualquier hora del día o de la noche, incluidos fines de semana y festivos.</p>
+      </details>
+      <details>
+        <summary>¿Qué diferencia hay entre la Tarifa Basic y la Tarifa Gim24h?</summary>
+        <p>La Tarifa Basic da acceso de lunes a viernes de 7:30 a 22:00 y sábados de 9:00 a 14:00 (festivos no incluidos). La Tarifa Gim24h te da libertad total 24 horas al día, todos los días del año.</p>
+      </details>
+      <details>
+        <summary>¿Puedo probar el gimnasio un día antes de apuntarme?</summary>
+        <p>Sí, dispones de un Pase Invitado de 1 día por 9€ (válido también fines de semana y festivos) para conocer las instalaciones sin compromiso.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo tengo para gastar los bonos de 10 días?</summary>
+        <p>Tanto el Bono 10 días Basic (40€) como el Bono 10 días 24h (50€) tienen 1 año completo desde la fecha de compra para consumirlos a tu ritmo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <p><strong>Lowgim24 Marchena</strong> · Tr.ª San Ignacio, 39, 41620 Marchena (Sevilla) · Tel. 722 823 089 · info@lowgim24.com</p>
+    <p style="margin-top:8px;opacity:.7">Maqueta de propuesta de mejora diseñada para demostración en persona.</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/34722823089" target="_blank" rel="noopener">💬 WhatsApp Lowgim24</a>
+
+<script>
+const DATA = {
+  mes: [
+    { name: 'Tarifa Basic · 1 Mes', price: '38€', per: '/ mes', desc: 'Ideal si entrenas en horario habitual.', items: ['L–V de 7:30h a 22:00h y Sábados 9:00h–14:00h', 'Acceso a todas las zonas y Glutezone', 'Festivos locales y nacionales no incluidos'] },
+    { name: 'Tarifa Gim24h · 1 Mes', price: '48€', per: '/ mes', featured: true, ribbon: '★ Más elegida', desc: 'Libertad total para entrenar a cualquier hora.', items: ['Acceso ilimitado 24 horas, los 365 días', 'Fines de semana y festivos incluidos', 'Acceso a todas las zonas y Glutezone'] },
+    { name: 'Pase Invitado · 1 Día', price: '9€', per: '/ día', desc: 'Perfecto para probar el gimnasio sin compromiso.', items: ['Válido también en fines de semana y festivos', 'Acceso completo a todas las instalaciones', 'Sin matrícula ni permanencia'] },
+  ],
+  semanas: [
+    { name: '1 Semana · Basic', price: '20€', per: '/ 7 días', desc: 'Para estancias cortas en horario Basic.', items: ['L–V 7:30h–22:00h · Sábados 9:00h–14:00h', 'Acceso a todas las zonas del gimnasio', 'Festivos no incluidos'] },
+    { name: '2 Semanas · Gim24h', price: '38€', per: '/ 14 días', featured: true, ribbon: '★ Máxima flexibilidad', desc: '14 días con acceso libre a cualquier hora.', items: ['Acceso 24h durante 14 días seguidos', 'Fines de semana y festivos incluidos', 'Acceso a todas las instalaciones'] },
+    { name: '1 Semana · Gim24h', price: '28€', per: '/ 7 días', desc: '7 días sin límites de horario.', items: ['Acceso 24h durante 7 días seguidos', 'Acceso a todas las instalaciones', 'También disponible 2 semanas Basic por 28€'] },
+  ],
+  bonos: [
+    { name: 'Bono 10 Días · Basic', price: '40€', per: '/ 10 accesos', desc: 'Paga solo por los días que entrenas.', items: ['10 accesos en horario Basic', '1 año entero para gastarlo desde la compra', 'Acceso a todas las zonas'] },
+    { name: 'Bono 10 Días · Gim24h', price: '50€', per: '/ 10 accesos', featured: true, ribbon: '★ Sin horarios', desc: 'Entrena 10 días a cualquier hora del año.', items: ['10 accesos 24h cualquier día (incl. festivos)', '1 año entero para gastarlo desde la compra', 'Acceso a todas las instalaciones'] },
+    { name: 'Pase Invitado · 1 Día', price: '9€', per: '/ 1 acceso', desc: 'Un día suelto para probar o venir con un amigo.', items: ['Incluye fines de semana y festivos', 'Acceso completo al gimnasio', 'Sin compromiso'] },
+  ]
+};
+function showTab(key, btn) {
+  if (btn) {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.getElementById('plansGrid').innerHTML = DATA[key].map(p => `
+    <div class="plan ${p.featured ? 'featured' : ''}">
+      ${p.ribbon ? `<span class="ribbon">${p.ribbon}</span>` : ''}
+      <h3>${p.name}</h3>
+      <div class="price">${p.price}<small>${p.per}</small></div>
+      <p>${p.desc}</p>
+      <ul>${p.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <a class="btn ${p.featured ? 'btn-primary' : 'btn-ghost'}" href="https://wa.me/34722823089" target="_blank" rel="noopener">Elegir plan</a>
+    </div>
+  `).join('');
+}
+showTab('mes');
+</script>
+</body>
+</html>
